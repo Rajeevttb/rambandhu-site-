@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>Ram Bandhu — Homepage Redesign Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background: #FFF9F2; color: #2D1810; overflow-x: hidden; }
+img { max-width: 100%; }
+
+/* ===== COLOR PALETTE (WARM & LIGHT) ===== */
+/* Primary BG: #FFF9F2 (warm cream) | Accent: #C41E3A (crimson) | Gold: #D4A853 | Dark: #2D1810 | Light accent: #FFF0E0 */
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  background: linear-gradient(90deg, #C41E3A, #8B1A1A); color: white; padding: 10px 0;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-align: center;
+}
+.top-bar a { color: #FFD700; text-decoration: none; font-weight: 700; }
+
+/* ===== HEADER ===== */
+.header {
+  background: rgba(255,249,242,0.95); backdrop-filter: blur(20px);
+  position: sticky; top: 0; left: 0; right: 0; z-index: 100;
+  border-bottom: 1px solid rgba(139,26,26,0.08);
+}
+.header-inner {
+  max-width: 1400px; margin: 0 auto; padding: 16px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-left, .nav-right { display: flex; align-items: center; gap: 36px; }
+.nav-left a, .nav-right a {
+  color: #2D1810; text-decoration: none; font-size: 13px;
+  font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s;
+}
+.nav-left a:hover, .nav-right a:hover { color: #C41E3A; }
+.logo-center {
+  position: absolute; left: 50%; transform: translateX(-50%); text-align: center;
+}
+.logo-img { height: 60px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.1)); }
+.logo-sub { font-family: 'Dancing Script', cursive; font-size: 11px; color: #C41E3A; letter-spacing: 2px; margin-top: 2px; }
+.btn-shop-now {
+  background: linear-gradient(135deg, #C41E3A, #8B1A1A); color: white;
+  padding: 12px 28px; border-radius: 50px; font-size: 12px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none;
+  transition: all 0.3s; box-shadow: 0 4px 20px rgba(196,30,58,0.25);
+}
+.btn-shop-now:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(196,30,58,0.4); }
+
+/* ===== HERO — FULL SCREEN MADHURI ===== */
+.hero {
+  position: relative; width: 100%; min-height: 92vh; overflow: hidden;
+  display: flex; align-items: flex-end;
+}
+.hero-bg {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1;
+}
+.hero-bg img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+}
+/* Gradient overlays for text readability */
+.hero-overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 2;
+  background:
+    linear-gradient(to top, rgba(45,24,16,0.9) 0%, rgba(45,24,16,0.5) 25%, transparent 55%),
+    linear-gradient(to right, rgba(45,24,16,0.4) 0%, transparent 40%);
+}
+.hero-content-bar {
+  position: relative; z-index: 3; width: 100%; padding: 0 60px 60px;
+  max-width: 1400px; margin: 0 auto;
+}
+.hero-super-top {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 50px;
+  padding: 8px 22px; margin-bottom: 20px;
+}
+.hero-super-top span { font-size: 12px; color: white; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+.hero-super-top .dot { width: 6px; height: 6px; background: #FFD700; border-radius: 50%; }
+.hero-title {
+  font-family: 'Playfair Display', serif; font-size: 68px; font-weight: 900;
+  color: white; line-height: 1.08; margin-bottom: 10px; max-width: 650px;
+  text-shadow: 0 2px 30px rgba(0,0,0,0.3);
+}
+.hero-title .gold { color: #FFD700; }
+.hero-subtitle {
+  font-family: 'Dancing Script', cursive; font-size: 32px; color: #FFD700;
+  margin-bottom: 16px; text-shadow: 0 2px 15px rgba(0,0,0,0.3);
+}
+.hero-desc {
+  font-size: 16px; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 32px; max-width: 500px;
+}
+.hero-ctas { display: flex; gap: 16px; align-items: center; }
+.btn-hero-primary {
+  background: linear-gradient(135deg, #C41E3A, #8B1A1A); color: white;
+  padding: 18px 40px; border-radius: 50px; font-size: 14px; font-weight: 700;
+  text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase;
+  box-shadow: 0 8px 30px rgba(196,30,58,0.4); transition: all 0.4s;
+}
+.btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(196,30,58,0.5); }
+.btn-hero-secondary {
+  border: 2px solid rgba(255,255,255,0.5); color: white;
+  padding: 18px 40px; border-radius: 50px; font-size: 14px; font-weight: 700;
+  text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase;
+  transition: all 0.4s; backdrop-filter: blur(10px);
+}
+.btn-hero-secondary:hover { background: rgba(255,255,255,0.15); border-color: white; }
+
+/* Ambassador tag floating bottom-right */
+.hero-ambassador-tag {
+  position: absolute; bottom: 60px; right: 60px; z-index: 3;
+  background: rgba(255,255,255,0.12); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 16px;
+  padding: 18px 28px; display: flex; align-items: center; gap: 16px;
+}
+.amb-icon {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, #D4A853, #C49A43); color: #2D1810;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.amb-details .amb-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: white; }
+.amb-details .amb-role { font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 1px; }
+
+/* ===== BRAND STRIP ===== */
+.brand-strip {
+  padding: 18px 0; background: linear-gradient(90deg, #C41E3A, #8B1A1A, #C41E3A);
+  text-align: center; font-size: 18px; font-weight: 800; letter-spacing: 6px;
+  text-transform: uppercase; color: rgba(255,255,255,0.9);
+}
+.brand-strip span { color: #FFD700; margin: 0 20px; }
+
+/* ===== SECTION COMMON ===== */
+.section-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-label { font-size: 12px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #C41E3A; margin-bottom: 14px; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 900; color: #2D1810; margin-bottom: 12px; }
+.section-subtitle { font-size: 17px; color: rgba(45,24,16,0.5); max-width: 500px; margin: 0 auto; }
+
+/* ===== LEGACY ===== */
+.legacy {
+  padding: 100px 0; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #FFF9F2 0%, #FFF0E0 100%);
+}
+.legacy-inner {
+  max-width: 1400px; margin: 0 auto; padding: 0 60px;
+  display: flex; align-items: center; gap: 80px; position: relative; z-index: 2;
+}
+.legacy-visual { flex: 1; position: relative; }
+.legacy-image-frame {
+  width: 420px; height: 420px; border-radius: 24px; overflow: hidden;
+  border: 3px solid rgba(196,30,58,0.15); position: relative;
+  box-shadow: 0 20px 60px rgba(45,24,16,0.12);
+  background: linear-gradient(135deg, #FFF0E0, #FFF9F2);
+}
+.legacy-image-frame img { width: 100%; height: 100%; object-fit: cover; }
+.legacy-year-badge {
+  position: absolute; bottom: -10px; right: 0;
+  background: linear-gradient(135deg, #C41E3A, #8B1A1A); color: white;
+  padding: 20px 28px; border-radius: 20px;
+  font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 800;
+  box-shadow: 0 8px 30px rgba(196,30,58,0.3);
+}
+.legacy-year-badge span { display: block; font-size: 11px; font-family: 'Poppins', sans-serif; font-weight: 600; letter-spacing: 1px; color: rgba(255,255,255,0.8); }
+.legacy-float {
+  position: absolute; background: white; border: 1px solid rgba(45,24,16,0.08);
+  border-radius: 16px; padding: 18px 24px; text-align: center;
+  box-shadow: 0 8px 30px rgba(45,24,16,0.08);
+}
+.legacy-float.f1 { top: -10px; right: -40px; }
+.legacy-float.f2 { bottom: 60px; right: -30px; }
+.fl-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 800; color: #C41E3A; }
+.fl-label { font-size: 11px; color: rgba(45,24,16,0.5); letter-spacing: 1px; margin-top: 2px; }
+.legacy-content { flex: 1; }
+.legacy-title { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 900; line-height: 1.1; margin-bottom: 24px; color: #2D1810; }
+.legacy-title em { font-style: italic; color: #C41E3A; }
+.legacy-desc { font-size: 17px; line-height: 1.9; color: rgba(45,24,16,0.6); margin-bottom: 36px; max-width: 480px; }
+.btn-legacy {
+  display: inline-flex; align-items: center; gap: 10px; color: #C41E3A;
+  font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none; border: 2px solid #C41E3A; padding: 16px 36px;
+  border-radius: 50px; transition: all 0.4s;
+}
+.btn-legacy:hover { background: #C41E3A; color: white; }
+
+/* ===== CATEGORIES ===== */
+.categories { padding: 100px 0; background: #FFF9F2; }
+.cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cat-card {
+  background: white; border: 1px solid rgba(45,24,16,0.06);
+  border-radius: 24px; overflow: hidden; transition: all 0.5s; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(45,24,16,0.04);
+}
+.cat-card:hover {
+  transform: translateY(-8px); box-shadow: 0 20px 50px rgba(45,24,16,0.1);
+  border-color: rgba(196,30,58,0.2);
+}
+.cat-card-img {
+  height: 240px; overflow: hidden; position: relative;
+  background: linear-gradient(135deg, #FFF5EB, #FFF0E0);
+}
+.cat-card-img img { width: 100%; height: 100%; object-fit: contain; padding: 10px; transition: transform 0.5s; }
+.cat-card:hover .cat-card-img img { transform: scale(1.08); }
+.cat-card-info { padding: 20px 24px; }
+.cat-card-info h3 { font-size: 18px; font-weight: 700; color: #2D1810; margin-bottom: 4px; }
+.cat-card-info p { font-size: 13px; color: rgba(45,24,16,0.45); }
+.cat-card-info .cat-arrow { display: inline-block; margin-top: 10px; font-size: 13px; color: #C41E3A; font-weight: 600; letter-spacing: 1px; }
+
+/* ===== PRODUCTS ===== */
+.featured { padding: 100px 0; background: linear-gradient(180deg, #FFF0E0 0%, #FFF9F2 100%); }
+.products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.product-card {
+  background: white; border: 1px solid rgba(45,24,16,0.06);
+  border-radius: 24px; overflow: hidden; transition: all 0.5s; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(45,24,16,0.04); position: relative;
+}
+.product-card:hover {
+  transform: translateY(-8px); box-shadow: 0 24px 60px rgba(45,24,16,0.1);
+  border-color: rgba(196,30,58,0.2);
+}
+.product-badge {
+  position: absolute; top: 16px; left: 16px; padding: 6px 14px;
+  border-radius: 50px; font-size: 11px; font-weight: 700; z-index: 2; letter-spacing: 0.5px;
+}
+.product-badge.best { background: linear-gradient(135deg, #D4A853, #C49A43); color: #2D1810; }
+.product-badge.off { background: #C41E3A; color: white; }
+.product-badge.new { background: #2E8B57; color: white; }
+.product-wishlist {
+  position: absolute; top: 16px; right: 16px; width: 40px; height: 40px;
+  background: rgba(45,24,16,0.04); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2; cursor: pointer; transition: all 0.3s; border: 1px solid rgba(45,24,16,0.08);
+}
+.product-wishlist:hover { background: #C41E3A; border-color: #C41E3A; color: white; }
+.product-img-wrap {
+  width: 100%; height: 340px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #FFF5EB, #FFF0E0); overflow: hidden; padding: 6px;
+}
+.product-img-wrap img { max-height: 328px; max-width: 95%; object-fit: contain; transition: transform 0.5s; }
+.product-card:hover .product-img-wrap img { transform: scale(1.08); }
+.product-info { padding: 24px; }
+.product-cat { font-size: 11px; color: #C41E3A; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+.product-name { font-size: 16px; font-weight: 700; color: #2D1810; margin-bottom: 4px; line-height: 1.3; }
+.product-weight { font-size: 12px; color: rgba(45,24,16,0.4); margin-bottom: 14px; }
+.product-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.stars { color: #FFB800; font-size: 14px; letter-spacing: 2px; }
+.rating-count { font-size: 12px; color: rgba(45,24,16,0.4); }
+.product-bottom { display: flex; align-items: center; justify-content: space-between; }
+.product-price { font-size: 22px; font-weight: 800; color: #C41E3A; }
+.product-price .old { font-size: 14px; color: rgba(45,24,16,0.3); text-decoration: line-through; font-weight: 400; margin-left: 6px; }
+.btn-add-cart {
+  background: linear-gradient(135deg, #C41E3A, #8B1A1A); color: white; border: none;
+  padding: 11px 20px; border-radius: 50px; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all 0.3s; font-family: 'Poppins', sans-serif; letter-spacing: 0.5px;
+}
+.btn-add-cart:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(196,30,58,0.3); }
+
+/* ===== AMBASSADOR BANNER ===== */
+.ambassador-banner {
+  padding: 0; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #FFF0E0, #FFF9F2);
+}
+.ambassador-banner-inner {
+  max-width: 1400px; margin: 0 auto; padding: 80px 60px;
+  display: flex; align-items: center; gap: 60px;
+}
+.ambassador-img-wrap {
+  flex: 1; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(45,24,16,0.1); border: 2px solid rgba(196,30,58,0.1);
+}
+.ambassador-img-wrap img { width: 100%; display: block; }
+.ambassador-text { flex: 1; }
+.ambassador-text h2 {
+  font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900;
+  color: #2D1810; line-height: 1.15; margin-bottom: 16px;
+}
+.ambassador-text h2 .red { color: #C41E3A; }
+.ambassador-text .tagline {
+  font-family: 'Dancing Script', cursive; font-size: 28px; color: #D4A853; margin-bottom: 20px;
+}
+.ambassador-text p { font-size: 16px; color: rgba(45,24,16,0.6); line-height: 1.8; margin-bottom: 32px; max-width: 420px; }
+.btn-ambassador {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #C41E3A, #8B1A1A); color: white;
+  padding: 16px 36px; border-radius: 50px; font-weight: 700; font-size: 13px;
+  text-decoration: none; letter-spacing: 1px; text-transform: uppercase;
+  transition: all 0.4s; box-shadow: 0 8px 30px rgba(196,30,58,0.25);
+}
+.btn-ambassador:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(196,30,58,0.35); }
+
+/* ===== TAGLINE SECTION ===== */
+.tagline-section {
+  padding: 100px 0; text-align: center; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #C41E3A 0%, #8B1A1A 50%, #4A1A15 100%);
+}
+.tagline-content { position: relative; z-index: 2; }
+.tagline-content h2 {
+  font-family: 'Playfair Display', serif; font-size: 60px; font-weight: 900;
+  color: white; line-height: 1.1; max-width: 800px; margin: 0 auto 20px;
+}
+.tagline-content h2 .italic { font-style: italic; color: #FFD700; }
+.tagline-content p { font-size: 18px; color: rgba(255,255,255,0.7); max-width: 500px; margin: 0 auto 36px; }
+.btn-tagline {
+  display: inline-flex; align-items: center; gap: 10px; background: white; color: #8B1A1A;
+  padding: 16px 40px; border-radius: 50px; font-size: 14px; font-weight: 700;
+  text-decoration: none; letter-spacing: 1px; text-transform: uppercase;
+  transition: all 0.4s; box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+.btn-tagline:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+
+/* ===== TRUST STRIP ===== */
+.trust-strip {
+  padding: 60px 0; background: white;
+  border-top: 1px solid rgba(45,24,16,0.06); border-bottom: 1px solid rgba(45,24,16,0.06);
+}
+.trust-inner {
+  max-width: 1400px; margin: 0 auto; padding: 0 60px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.trust-item { display: flex; align-items: center; gap: 16px; }
+.trust-icon {
+  width: 56px; height: 56px; border: 1px solid rgba(196,30,58,0.12); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(196,30,58,0.04); color: #C41E3A;
+}
+.trust-text h4 { font-size: 14px; font-weight: 700; color: #2D1810; }
+.trust-text p { font-size: 12px; color: rgba(45,24,16,0.4); }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials { padding: 100px 0; background: #FFF9F2; }
+.test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.test-card {
+  background: white; border: 1px solid rgba(45,24,16,0.06);
+  border-radius: 24px; padding: 36px; transition: all 0.4s;
+  box-shadow: 0 4px 20px rgba(45,24,16,0.04);
+}
+.test-card:hover { box-shadow: 0 16px 50px rgba(45,24,16,0.08); transform: translateY(-4px); }
+.test-stars { color: #FFB800; font-size: 16px; letter-spacing: 2px; margin-bottom: 20px; }
+.test-text { font-size: 15px; color: rgba(45,24,16,0.6); line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+.test-author { display: flex; align-items: center; gap: 14px; }
+.test-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(196,30,58,0.1), rgba(212,168,83,0.1));
+  display: flex; align-items: center; justify-content: center;
+  color: #C41E3A; font-weight: 700; font-size: 18px; border: 2px solid rgba(196,30,58,0.1);
+}
+.test-name { font-size: 14px; font-weight: 700; color: #2D1810; }
+.test-loc { font-size: 12px; color: rgba(45,24,16,0.4); }
+
+/* ===== FOOTER ===== */
+.footer { background: #2D1810; padding: 80px 0 30px; color: white; }
+.footer-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+  gap: 40px; padding-bottom: 50px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-logo { height: 50px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3)); margin-bottom: 16px; }
+.footer-brand p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.45); max-width: 300px; }
+.footer h4 { font-size: 13px; font-weight: 700; color: #D4A853; margin-bottom: 20px; letter-spacing: 2px; text-transform: uppercase; }
+.footer ul { list-style: none; }
+.footer ul li { margin-bottom: 12px; }
+.footer ul a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.3s; }
+.footer ul a:hover { color: #D4A853; }
+.footer-newsletter input {
+  width: 100%; padding: 14px 18px; border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px; background: rgba(255,255,255,0.06); color: white;
+  font-size: 13px; font-family: 'Poppins', sans-serif; margin-bottom: 12px;
+}
+.footer-newsletter input::placeholder { color: rgba(255,255,255,0.3); }
+.btn-subscribe {
+  width: 100%; padding: 14px; background: linear-gradient(135deg, #C41E3A, #8B1A1A); color: white;
+  border: none; border-radius: 12px; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: 'Poppins', sans-serif; letter-spacing: 1px; text-transform: uppercase;
+}
+.footer-bottom {
+  padding-top: 28px; display: flex; justify-content: space-between;
+  align-items: center; font-size: 12px; color: rgba(255,255,255,0.3);
+}
+
+.mockup-label {
+  position: fixed; bottom: 20px; right: 20px;
+  background: rgba(196,30,58,0.9); color: white;
+  padding: 10px 20px; border-radius: 50px; font-size: 11px; font-weight: 600;
+  letter-spacing: 1px; z-index: 999; backdrop-filter: blur(20px);
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  Free Delivery on orders above &#8377;900 &nbsp;&bull;&nbsp; Up to 10% OFF on cart value &#8377;500+ &nbsp;&bull;&nbsp; <a href="#">Shop Now →</a>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="nav-left">
+      <a href="#">Spices</a>
+      <a href="#">Masalas</a>
+      <a href="#">Pickles</a>
+    </div>
+    <div class="logo-center">
+      <img class="logo-img" src="https://www.rambandhu.com/wp-content/uploads/2023/03/rb-r-logo.png" alt="Ram Bandhu">
+      <div class="logo-sub">Since 1950 &bull; Nashik</div>
+    </div>
+    <div class="nav-right">
+      <a href="#">Our Story</a>
+      <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+      <a class="btn-shop-now" href="#">Shop Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO — FULL-SCREEN MADHURI DIXIT (BIG, Prominent) -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://img.youtube.com/vi/sW2u2L9gSGk/maxresdefault.jpg" alt="Madhuri Dixit — Ram Bandhu Brand Ambassador — Aapla Taste Partner">
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content-bar">
+    <div class="hero-super-top">
+      <span class="dot"></span>
+      <span>Nashik's Finest Since 1950</span>
+      <span class="dot"></span>
+    </div>
+    <h1 class="hero-title">The <span class="gold">Authentic</span> Taste of India</h1>
+    <p class="hero-subtitle">Aapka Taste Partner</p>
+    <p class="hero-desc">Handcrafted spices, pickles, papads & masalas passed down through generations — from our kitchen in Nashik to yours.</p>
+    <div class="hero-ctas">
+      <a href="#" class="btn-hero-primary">Explore Our Range →</a>
+      <a href="#" class="btn-hero-secondary">Watch Our Story</a>
+    </div>
+  </div>
+
+  <!-- Ambassador Tag -->
+  <div class="hero-ambassador-tag">
+    <div class="amb-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </div>
+    <div class="amb-details">
+      <div class="amb-name">Madhuri Dixit</div>
+      <div class="amb-role">Brand Ambassador &bull; The Ram Bandhu Show</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STRIP -->
+<div class="brand-strip">
+  SPICES <span>|</span> PICKLES <span>|</span> PAPADS <span>|</span> MASALAS <span>|</span> SNACKS
+</div>
+
+<!-- LEGACY -->
+<section class="legacy">
+  <div class="legacy-inner">
+    <div class="legacy-visual">
+      <div class="legacy-image-frame">
+        <img src="https://www.rambandhu.com/wp-content/uploads/2025/12/Ram-Bandhu-Mutter-Paneer-Spice-Mix-1-721x800.jpg" alt="Ram Bandhu Premium Spice Mix">
+      </div>
+      <div class="legacy-year-badge">Est. 1950<span>NASHIK, MAHARASHTRA</span></div>
+      <div class="legacy-float f1"><div class="fl-num">200+</div><div class="fl-label">Products</div></div>
+      <div class="legacy-float f2"><div class="fl-num">50L+</div><div class="fl-label">Happy Customers</div></div>
+    </div>
+    <div class="legacy-content">
+      <div class="section-label">Our Legacy</div>
+      <h2 class="legacy-title">Timeless <em>Food Secrets</em> From the Heart of Nashik</h2>
+      <p class="legacy-desc">Our journey began from a small shop in the holy city of Nashik. The sheer quality of our exotic spice blends soon became a favourite, leading to the birth of one of India's most trusted spice brands.</p>
+      <a href="#" class="btn-legacy">Discover Our Story →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Explore Our World</div>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-subtitle">From everyday spices to signature blends — the full Ram Bandhu range</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-card-img"><img src="https://www.rambandhu.com/wp-content/uploads/2017/11/01-274.png" alt="Basic Spices"></div>
+        <div class="cat-card-info"><h3>Basic Spices</h3><p>Turmeric, Chilli, Coriander & more</p><span class="cat-arrow">Explore →</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-img"><img src="https://www.rambandhu.com/wp-content/uploads/2023/09/Hing-480x350-1.png" alt="Hing"></div>
+        <div class="cat-card-info"><h3>Compounded Hing</h3><p>Premium quality asafoetida</p><span class="cat-arrow">Explore →</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-img"><img src="https://www.rambandhu.com/wp-content/uploads/2017/11/Mango-Pickle-FOP.jpg" alt="Pickles"></div>
+        <div class="cat-card-info"><h3>Pickles & Thechas</h3><p>Mango, Garlic, Lime, Mixed & more</p><span class="cat-arrow">Explore →</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-img"><img src="https://www.rambandhu.com/wp-content/uploads/2017/11/1-01-400x400.jpg" alt="Papads"></div>
+        <div class="cat-card-info"><h3>Papads</h3><p>Special Papad Atta & Masala</p><span class="cat-arrow">Explore →</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-img"><img src="https://www.rambandhu.com/wp-content/uploads/2020/04/01-46.png" alt="Beverage Mixes"></div>
+        <div class="cat-card-info"><h3>Beverage Mixes</h3><p>Jaljira, Masala Drinks & more</p><span class="cat-arrow">Explore →</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-img"><img src="https://www.rambandhu.com/wp-content/uploads/2025/06/Garlic-Pickle-FOP-400x400.jpg" alt="Signature"></div>
+        <div class="cat-card-info"><h3>Signature Range</h3><p>Exclusive handcrafted blends</p><span class="cat-arrow">Explore →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Customer Favourites</div>
+      <h2 class="section-title">Best Sellers</h2>
+      <p class="section-subtitle">The most loved products from Ram Bandhu's kitchen to yours</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <span class="product-badge best">&#9733; Bestseller</span>
+        <span class="product-wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <div class="product-img-wrap">
+          <img src="https://www.rambandhu.com/wp-content/uploads/2017/11/01-274.png" alt="Chilli Powder">
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Basic Spices</div>
+          <div class="product-name">Ram Bandhu Chilli Powder</div>
+          <div class="product-weight">100g - 1kg packs available</div>
+          <div class="product-rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">(248)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">&#8377;32 <span class="old">&#8377;40</span></div>
+            <button class="btn-add-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <span class="product-badge off">10% OFF</span>
+        <span class="product-wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <div class="product-img-wrap">
+          <img src="https://www.rambandhu.com/wp-content/uploads/2017/11/Mango-Pickle-FOP.jpg" alt="Mango Pickle">
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Pickles</div>
+          <div class="product-name">Ram Bandhu Mango Pickle</div>
+          <div class="product-weight">200g - 1kg glass jar</div>
+          <div class="product-rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">(186)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">&#8377;35 <span class="old">&#8377;45</span></div>
+            <button class="btn-add-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <span class="product-badge new">New</span>
+        <span class="product-wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <div class="product-img-wrap">
+          <img src="https://www.rambandhu.com/wp-content/uploads/2025/06/Garlic-Pickle-FOP-400x400.jpg" alt="Garlic Pickle">
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Pickles</div>
+          <div class="product-name">Ram Bandhu Garlic Pickle</div>
+          <div class="product-weight">200g - 500g packs</div>
+          <div class="product-rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rating-count">(97)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">&#8377;70 <span class="old">&#8377;85</span></div>
+            <button class="btn-add-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <span class="product-badge best">&#9733; Bestseller</span>
+        <span class="product-wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <div class="product-img-wrap">
+          <img src="https://www.rambandhu.com/wp-content/uploads/2017/11/1-01-400x400.jpg" alt="Udad Special Papad">
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Papads</div>
+          <div class="product-name">Udad Special Papad Atta</div>
+          <div class="product-weight">250g - 500g packs</div>
+          <div class="product-rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">(312)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">&#8377;240 <span class="old">&#8377;280</span></div>
+            <button class="btn-add-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBASSADOR BANNER — Second Madhuri Visual -->
+<section class="ambassador-banner">
+  <div class="ambassador-banner-inner">
+    <div class="ambassador-img-wrap">
+      <img src="https://www.rambandhu.com/wp-content/uploads/2026/02/780x350-1.png" alt="Ram Bandhu — Aapka Taste Partner featuring Madhuri Dixit">
+    </div>
+    <div class="ambassador-text">
+      <div class="section-label">Brand Ambassador</div>
+      <h2>Madhuri Dixit &amp; <span class="red">Ram Bandhu</span></h2>
+      <p class="tagline">Aapka Taste Partner</p>
+      <p>From the iconic screen to your kitchen — Madhuri Dixit brings the warmth, tradition, and authenticity that defines Ram Bandhu's 75-year legacy.</p>
+      <a href="#" class="btn-ambassador">Watch The Ram Bandhu Show →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINE -->
+<section class="tagline-section">
+  <div class="tagline-content">
+    <h2>Refresh Your Kitchen With the <span class="italic">Great Indian Taste</span></h2>
+    <p>One of the most iconic spice brands from Nashik, now delivering across India.</p>
+    <a href="#" class="btn-tagline">Shop All Products →</a>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="trust-text"><h4>Free Delivery</h4><p>On orders above &#8377;900</p></div></div>
+    <div class="trust-item"><div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="trust-text"><h4>100% Pure & Natural</h4><p>No artificial additives</p></div></div>
+    <div class="trust-item"><div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="trust-text"><h4>Secure Payments</h4><p>UPI, Cards & COD</p></div></div>
+    <div class="trust-item"><div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="trust-text"><h4>75+ Years Legacy</h4><p>Trusted by millions</p></div></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">What Our Customers Say</div>
+      <h2 class="section-title">Loved by Millions</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="test-text">"The garam masala is absolutely fantastic! Reminds me of my grandmother's cooking. The aroma fills the entire kitchen."</div>
+        <div class="test-author"><div class="test-avatar">PS</div><div><div class="test-name">Priya Sharma</div><div class="test-loc">Mumbai, Maharashtra</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="test-text">"Best papad masala in the market. We've been using Ram Bandhu for over 20 years. Consistent quality every single time."</div>
+        <div class="test-author"><div class="test-avatar">YK</div><div><div class="test-name">Yogesh Khekare</div><div class="test-loc">Nashik, Maharashtra</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="test-text">"Ordering online was so easy! Fast delivery and the pickles taste just like homemade. Will definitely order again."</div>
+        <div class="test-author"><div class="test-avatar">AD</div><div><div class="test-name">Anjali Deshmukh</div><div class="test-loc">Pune, Maharashtra</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="footer-logo" src="https://www.rambandhu.com/wp-content/uploads/2023/03/rb-r-logo.png" alt="Ram Bandhu">
+        <p>From our humble beginnings to becoming one of India's most trusted spice brands. Every product carries the taste of tradition and the promise of purity.</p>
+      </div>
+      <div><h4>Quick Links</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Our Brands</a></li><li><a href="#">Blog & Recipes</a></li><li><a href="#">Contact Us</a></li></ul></div>
+      <div><h4>Shop</h4><ul><li><a href="#">All Products</a></li><li><a href="#">Best Sellers</a></li><li><a href="#">New Arrivals</a></li><li><a href="#">Offers</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Shipping Policy</a></li><li><a href="#">Return Policy</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms & Conditions</a></li></ul></div>
+      <div class="footer-newsletter">
+        <h4>Stay Connected</h4>
+        <p style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:16px;">Get recipes, offers & updates straight to your inbox</p>
+        <input type="text" placeholder="Enter your email">
+        <button class="btn-subscribe">Subscribe →</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2024 Ram Bandhu. All rights reserved. Made with love in Nashik</div>
+      <div>Designed by The Tribal Box</div>
+    </div>
+  </div>
+</footer>
+
+<div class="mockup-label">UI/UX Mockup — The Tribal Box</div>
+
+</body>
+</html>

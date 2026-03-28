@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1440, initial-scale=1.0">
+    <title>Shop - Ram Bandhu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 1440px;
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFF9F2;
+            color: #2D1810;
+        }
+
+        /* ANNOUNCEMENT BAR */
+        .announcement-bar {
+            background: linear-gradient(90deg, #C41E3A 0%, #8B1A1A 100%);
+            color: white;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 249, 242, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(196, 30, 58, 0.08);
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo {
+            height: 60px;
+        }
+
+        .header-logo img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 50px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .header-nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #2D1810;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .header-nav a:hover {
+            color: #C41E3A;
+        }
+
+        .header-nav a.active {
+            color: #C41E3A;
+        }
+
+        .header-nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #C41E3A;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .shop-now-btn {
+            background: linear-gradient(90deg, #C41E3A 0%, #8B1A1A 100%);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .shop-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(196, 30, 58, 0.25);
+        }
+
+        /* HERO BANNER */
+        .hero-banner {
+            background: linear-gradient(135deg, #FFF0E0 0%, #FFF9F2 50%, #FFF5EB 100%);
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #8B7355;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .breadcrumb a {
+            color: #C41E3A;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: #2D1810;
+            margin-bottom: 32px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #C41E3A;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #8B7355;
+            font-weight: 500;
+        }
+
+        /* MAIN CONTENT */
+        .shop-container {
+            display: flex;
+            gap: 32px;
+            padding: 40px;
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .filter-card {
+            background-color: white;
+            border: 1px solid rgba(196, 30, 58, 0.08);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .filter-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2D1810;
+            margin-bottom: 16px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .filter-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #C41E3A;
+        }
+
+        .filter-option label {
+            font-size: 13px;
+            color: #2D1810;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .filter-option .count {
+            font-size: 12px;
+            color: #8B7355;
+            margin-left: auto;
+        }
+
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .price-inputs input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid rgba(196, 30, 58, 0.12);
+            border-radius: 6px;
+            font-size: 12px;
+            color: #2D1810;
+        }
+
+        .rating-stars {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            width: 16px;
+            height: 16px;
+        }
+
+        .star-label {
+            font-size: 13px;
+            color: #2D1810;
+        }
+
+        .festival-banner {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B1A1A 100%);
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .festival-banner h4 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .festival-banner p {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+
+        .festival-banner .badge {
+            display: inline-block;
+            background-color: #D4A853;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* PRODUCTS SECTION */
+        .products-section {
+            flex: 1;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 16px 20px;
+            background-color: white;
+            border: 1px solid rgba(196, 30, 58, 0.08);
+            border-radius: 12px;
+        }
+
+        .results-count {
+            font-size: 13px;
+            color: #8B7355;
+        }
+
+        .toolbar-right {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .sort-dropdown {
+            padding: 8px 14px;
+            border: 1px solid rgba(196, 30, 58, 0.12);
+            border-radius: 6px;
+            background-color: white;
+            font-size: 13px;
+            color: #2D1810;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 8px;
+        }
+
+        .view-toggle button {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(196, 30, 58, 0.12);
+            background-color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .view-toggle button.active {
+            background-color: #C41E3A;
+            border-color: #C41E3A;
+        }
+
+        .view-toggle button.active svg {
+            stroke: white;
+            fill: white;
+        }
+
+        /* PRODUCT GRID */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background-color: white;
+            border: 1px solid rgba(196, 30, 58, 0.08);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(196, 30, 58, 0.15);
+        }
+
+        .product-image-container {
+            background: linear-gradient(135deg, #FFF5EB 0%, #FFF0E0 100%);
+            height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 8px;
+        }
+
+        .product-image {
+            width: auto;
+            height: auto;
+            max-width: 95%;
+            max-height: 324px;
+            object-fit: contain;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: white;
+            z-index: 2;
+        }
+
+        .badge-bestseller {
+            background: linear-gradient(90deg, #D4A853 0%, #B8922F 100%);
+        }
+
+        .badge-new {
+            background: linear-gradient(90deg, #4CAF50 0%, #2E7D32 100%);
+        }
+
+        .badge-sale {
+            background: linear-gradient(90deg, #C41E3A 0%, #8B1A1A 100%);
+        }
+
+        .quick-actions {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 3;
+        }
+
+        .product-card:hover .quick-actions {
+            opacity: 1;
+        }
+
+        .quick-action-btn {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border: none;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-action-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .quick-action-btn.eye-btn:hover svg {
+            stroke: #C41E3A;
+        }
+
+        .quick-action-btn.heart-btn:hover svg {
+            stroke: #C41E3A;
+            fill: #C41E3A;
+        }
+
+        .quick-action-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: #2D1810;
+            fill: none;
+            stroke-width: 2;
+            transition: all 0.2s ease;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            font-weight: 600;
+            color: #C41E3A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2D1810;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .product-weight {
+            font-size: 12px;
+            color: #8B7355;
+            margin-bottom: 12px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .rating-stars .star {
+            width: 14px;
+            height: 14px;
+        }
+
+        .rating-value {
+            font-size: 12px;
+            color: #8B7355;
+            font-weight: 500;
+        }
+
+        .rating-count {
+            font-size: 11px;
+            color: #8B7355;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .price-current {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #2D1810;
+        }
+
+        .price-original {
+            font-size: 12px;
+            color: #8B7355;
+            text-decoration: line-through;
+        }
+
+        .price-saving {
+            font-size: 11px;
+            color: #C41E3A;
+            font-weight: 600;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #C41E3A 0%, #8B1A1A 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(196, 30, 58, 0.25);
+        }
+
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(196, 30, 58, 0.08);
+        }
+
+        .pagination button {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(196, 30, 58, 0.12);
+            background-color: white;
+            color: #2D1810;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .pagination button.active {
+            background: linear-gradient(90deg, #C41E3A 0%, #8B1A1A 100%);
+            color: white;
+            border-color: #C41E3A;
+        }
+
+        .pagination button:hover:not(.active) {
+            border-color: #C41E3A;
+            color: #C41E3A;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #2D1810;
+            color: #FFF9F2;
+            padding: 60px 40px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #D4A853;
+            margin-bottom: 16px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            font-size: 13px;
+            color: #FFF9F2;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #D4A853;
+        }
+
+        .footer-section p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #FFF9F2;
+            margin-bottom: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            background-color: rgba(212, 168, 83, 0.2);
+            border: 1px solid #D4A853;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .social-icon:hover {
+            background-color: #D4A853;
+            border-color: #D4A853;
+        }
+
+        .social-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: #D4A853;
+            fill: none;
+            stroke-width: 2;
+            transition: stroke 0.2s ease;
+        }
+
+        .social-icon:hover svg {
+            stroke: #2D1810;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(212, 168, 83, 0.2);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #8B7355;
+        }
+
+        /* MOCKUP LABEL */
+        .mockup-label {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #FFF9F2 0%, #FFF5EB 100%);
+            border: 1.5px solid #C41E3A;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #C41E3A;
+            text-align: center;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 16px rgba(196, 30, 58, 0.15);
+            z-index: 999;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        Free Delivery on Orders Above ₹499
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-logo">
+            <img src="https://www.rambandhu.com/wp-content/uploads/2023/03/rb-r-logo.png" alt="Ram Bandhu">
+        </div>
+        <nav class="header-nav">
+            <a href="rambandhu-homepage.html">Home</a>
+            <a href="rambandhu-shop.html" class="active">Shop</a>
+            <a href="#">About</a>
+            <a href="#">Recipes</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="header-right">
+            <button class="shop-now-btn">Shop Now</button>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <div class="breadcrumb">
+            <a href="rambandhu-homepage.html">Home</a> / <span>Shop</span>
+        </div>
+        <h1>Explore Our Collection</h1>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-value">120+</div>
+                <div class="stat-label">Premium Products</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">75</div>
+                <div class="stat-label">Years Legacy</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">50L+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="shop-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <!-- CATEGORIES FILTER -->
+            <div class="filter-card">
+                <h3>Categories</h3>
+                <div class="filter-option">
+                    <input type="checkbox" id="cat-spices">
+                    <label for="cat-spices">Spices</label>
+                    <span class="count">18</span>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="cat-pickles" checked>
+                    <label for="cat-pickles">Pickles</label>
+                    <span class="count">24</span>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="cat-papads">
+                    <label for="cat-papads">Papads</label>
+                    <span class="count">12</span>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="cat-drinks">
+                    <label for="cat-drinks">Instant Drinks</label>
+                    <span class="count">8</span>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="cat-other">
+                    <label for="cat-other">Other Products</label>
+                    <span class="count">58</span>
+                </div>
+            </div>
+
+            <!-- PRICE FILTER -->
+            <div class="filter-card">
+                <h3>Price Range</h3>
+                <div class="price-inputs">
+                    <input type="text" placeholder="Min" value="₹45">
+                    <input type="text" placeholder="Max" value="₹500">
+                </div>
+            </div>
+
+            <!-- RATING FILTER -->
+            <div class="filter-card">
+                <h3>Rating</h3>
+                <div class="filter-option">
+                    <input type="checkbox" id="rating-5">
+                    <label for="rating-5" style="display: flex; align-items: center; gap: 6px;">
+                        <span class="stars" style="display: flex; gap: 2px;">
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                        </span>
+                    </label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="rating-4">
+                    <label for="rating-4" style="display: flex; align-items: center; gap: 6px;">
+                        <span class="stars" style="display: flex; gap: 2px;">
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                        </span>
+                    </label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="rating-3">
+                    <label for="rating-3" style="display: flex; align-items: center; gap: 6px;">
+                        <span class="stars" style="display: flex; gap: 2px;">
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- FESTIVAL BANNER -->
+            <div class="festival-banner">
+                <h4>Festival Special</h4>
+                <p>Enjoy 20% Off on Select Items</p>
+                <div class="badge">Shop Now</div>
+            </div>
+        </aside>
+
+        <!-- PRODUCTS SECTION -->
+        <section class="products-section">
+            <!-- TOOLBAR -->
+            <div class="toolbar">
+                <div class="results-count">Showing 9 Products</div>
+                <div class="toolbar-right">
+                    <select class="sort-dropdown">
+                        <option>Sort By: Featured</option>
+                        <option>Newest</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Best Sellers</option>
+                        <option>Top Rated</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="active" title="Grid View">
+                            <svg viewBox="0 0 24 24" stroke="#C41E3A" fill="none" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+                            </svg>
+                        </button>
+                        <button title="List View">
+                            <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT GRID -->
+            <div class="product-grid">
+                <!-- Product 1: Premium Chilli Powder -->
+                <a href="rambandhu-product.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn eye-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                                <button class="quick-action-btn heart-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="product-badge badge-bestseller">BESTSELLER</div>
+                            <img src="https://www.rambandhu.com/wp-content/uploads/2017/11/01-274.png" alt="Premium Chilli Powder" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Spices</div>
+                            <div class="product-name">Premium Chilli Powder</div>
+                            <div class="product-weight">500g & 1kg</div>
+                            <div class="product-rating">
+                                <span class="stars" style="display: flex; gap: 2px;">
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                </span>
+                                <span class="rating-value">4.8</span>
+                                <span class="rating-count">(128)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-current">₹85</span>
+                                <span class="price-original">₹110</span>
+                                <span class="price-saving">Save 23%</span>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 2: Mango Pickle -->
+                <a href="rambandhu-product.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn eye-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                                <button class="quick-action-btn heart-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="product-badge badge-bestseller">BESTSELLER</div>
+                            <img src="https://www.rambandhu.com/wp-content/uploads/2017/11/Mango-Pickle-FOP.jpg" alt="Mango Pickle" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Pickles</div>
+                            <div class="product-name">Mango Pickle</div>
+                            <div class="product-weight">500g & 1kg</div>
+                            <div class="product-rating">
+                                <span class="stars" style="display: flex; gap: 2px;">
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                </span>
+                                <span class="rating-value">4.5</span>
+                                <span class="rating-count">(96)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-current">₹120</span>
+                                <span class="price-original">₹150</span>
+                                <span class="price-saving">Save 20%</span>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 3: Garlic Pickle -->
+                <a href="rambandhu-product.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn eye-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                                <button class="quick-action-btn heart-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="product-badge badge-new">NEW</div>
+                            <img src="https://www.rambandhu.com/wp-content/uploads/2025/06/Garlic-Pickle-FOP-400x400.jpg" alt="Garlic Pickle" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Pickles</div>
+                            <div class="product-name">Garlic Pickle</div>
+                            <div class="product-weight">500g & 1kg</div>
+                            <div class="product-rating">
+                                <span class="stars" style="display: flex; gap: 2px;">
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                </span>
+                                <span class="rating-value">4.9</span>
+                                <span class="rating-count">(54)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-current">₹140</span>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 4: Premium Compounded Hing -->
+                <a href="rambandhu-product.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn eye-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                                <button class="quick-action-btn heart-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <img src="https://www.rambandhu.com/wp-content/uploads/2017/11/01.jpg" alt="Premium Compounded Hing" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Spices</div>
+                            <div class="product-name">Premium Compounded Hing</div>
+                            <div class="product-weight">100g & 200g</div>
+                            <div class="product-rating">
+                                <span class="stars" style="display: flex; gap: 2px;">
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                </span>
+                                <span class="rating-value">4.6</span>
+                                <span class="rating-count">(82)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-current">₹180</span>
+                                <span class="price-original">₹220</span>
+                                <span class="price-saving">Save 18%</span>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 5: Mixed Pickle -->
+                <a href="rambandhu-product.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn eye-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                                <button class="quick-action-btn heart-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="product-badge badge-sale">SALE -15%</div>
+                            <img src="https://www.rambandhu.com/wp-content/uploads/2017/11/Mixed-Pickle-FOP.jpg" alt="Mixed Pickle" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Pickles</div>
+                            <div class="product-name">Mixed Pickle</div>
+                            <div class="product-weight">500g & 1kg</div>
+                            <div class="product-rating">
+                                <span class="stars" style="display: flex; gap: 2px;">
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                </span>
+                                <span class="rating-value">4.4</span>
+                                <span class="rating-count">(115)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-current">₹110</span>
+                                <span class="price-original">₹130</span>
+                                <span class="price-saving">Save 15%</span>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 6: Chilli Pickle -->
+                <a href="rambandhu-product.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn eye-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                                <button class="quick-action-btn heart-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <img src="https://www.rambandhu.com/wp-content/uploads/2020/04/Chilli-Pickle-FOP.jpg" alt="Chilli Pickle" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Pickles</div>
+                            <div class="product-name">Chilli Pickle</div>
+                            <div class="product-weight">500g & 1kg</div>
+                            <div class="product-rating">
+                                <span class="stars" style="display: flex; gap: 2px;">
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                </span>
+                                <span class="rating-value">4.7</span>
+                                <span class="rating-count">(73)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-current">₹130</span>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 7: Turmeric Powder -->
+                <a href="rambandhu-product.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn eye-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                                <button class="quick-action-btn heart-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <img src="https://www.rambandhu.com/wp-content/uploads/2017/11/01-276.png" alt="Turmeric Powder" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Spices</div>
+                            <div class="product-name">Turmeric Powder</div>
+                            <div class="product-weight">500g & 1kg</div>
+                            <div class="product-rating">
+                                <span class="stars" style="display: flex; gap: 2px;">
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                </span>
+                                <span class="rating-value">4.5</span>
+                                <span class="rating-count">(91)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-current">₹65</span>
+                                <span class="price-original">₹80</span>
+                                <span class="price-saving">Save 19%</span>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 8: Papad -->
+                <a href="rambandhu-product.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn eye-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                                <button class="quick-action-btn heart-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="product-badge badge-bestseller">BESTSELLER</div>
+                            <img src="https://www.rambandhu.com/wp-content/uploads/2017/11/1-01-400x400.jpg" alt="Papad" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Papads</div>
+                            <div class="product-name">Papad</div>
+                            <div class="product-weight">200g & 400g</div>
+                            <div class="product-rating">
+                                <span class="stars" style="display: flex; gap: 2px;">
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                </span>
+                                <span class="rating-value">4.8</span>
+                                <span class="rating-count">(156)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-current">₹60</span>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 9: Jaljira Powder -->
+                <a href="rambandhu-product.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn eye-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                                <button class="quick-action-btn heart-btn">
+                                    <svg viewBox="0 0 24 24" stroke="#2D1810" fill="none" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="product-badge badge-new">NEW</div>
+                            <img src="https://www.rambandhu.com/wp-content/uploads/2020/04/01-46.png" alt="Jaljira Powder" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Instant Drinks</div>
+                            <div class="product-name">Jaljira Powder</div>
+                            <div class="product-weight">100g & 200g</div>
+                            <div class="product-rating">
+                                <span class="stars" style="display: flex; gap: 2px;">
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="#D4A853" stroke="none"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                    <svg class="star" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2"><polygon points="12 2 15.09 10.26 24 10.35 17.77 16.01 19.91 24.59 12 18.93 4.09 24.59 6.23 16.01 0 10.35 8.91 10.26"/></svg>
+                                </span>
+                                <span class="rating-value">4.3</span>
+                                <span class="rating-count">(42)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-current">₹45</span>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="pagination">
+                <button class="active">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>→</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <!-- BRAND -->
+            <div class="footer-section">
+                <h4>About Ram Bandhu</h4>
+                <p>Crafting authentic Indian spices and condiments for 75 years with premium quality and traditional recipes.</p>
+                <div class="social-icons">
+                    <div class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h3z"/>
+                        </svg>
+                    </div>
+                    <div class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2s9 5 20 5a9.5 9.5 0 0 0-9-5.5c4.75 2.25 7-7 7-7"/>
+                        </svg>
+                    </div>
+                    <div class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" fill="#2D1810"/><circle cx="17.5" cy="6.5" r="1.5" fill="#2D1810"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Recipes</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- CATEGORIES -->
+            <div class="footer-section">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Spices</a></li>
+                    <li><a href="#">Pickles</a></li>
+                    <li><a href="#">Papads</a></li>
+                    <li><a href="#">Instant Drinks</a></li>
+                    <li><a href="#">Other Products</a></li>
+                </ul>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>Email: hello@rambandhu.com<br>Phone: +91-124-XXXXXXX<br>Address: Ram Bandhu Foods,<br>Sector 5, Delhi-110005</p>
+                <p style="margin-top: 16px; font-size: 12px;">Monday - Friday<br>9:00 AM - 6:00 PM IST</p>
+            </div>
+        </div>
+
+        <!-- FOOTER BOTTOM -->
+        <div class="footer-bottom">
+            Copyright &copy; 2025 Ram Bandhu Foods. All rights reserved. | <a href="#" style="color: inherit; text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: inherit; text-decoration: none;">Terms of Service</a>
+        </div>
+    </footer>
+
+    <!-- MOCKUP LABEL -->
+    <div class="mockup-label">
+        UI/UX MOCKUP<br>THE TRIBAL BOX
+    </div>
+</body>
+</html>
